@@ -477,6 +477,7 @@ function animateCity() {
       cityPlayer.position.z - 10
     );
   }
+  
  // Move Lagos traffic
 cityVehicles.forEach((vehicle) => {
   vehicle.mesh.position.x += vehicle.speed;
@@ -490,6 +491,7 @@ cityVehicles.forEach((vehicle) => {
     vehicle.mesh.position.x = 40;
   }
 });
+  
   cityRenderer.render(cityScene, cityCamera);
 }
   
