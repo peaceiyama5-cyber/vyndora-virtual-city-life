@@ -358,19 +358,17 @@ resizeCity();
 function animateCity() {
   requestAnimationFrame(animateCity);
 
-  const moveSpeed = 0.06;
-  const turnSpeed = 0.035;
+  const moveSpeed = 0.07;
 
-  if (Math.abs(joystickX) > 0.15) {
-    cityPlayer.rotation.y -= joystickX * turnSpeed;
-  }
+  // Move left and right
+  cityPlayer.position.x += joystickX * moveSpeed;
 
-  if (Math.abs(joystickY) > 0.15) {
-    cityPlayer.translateZ(-joystickY * moveSpeed);
-  }
+  // Move forward and backward
+  cityPlayer.position.z -= joystickY * moveSpeed;
 
   cityRenderer.render(cityScene, cityCamera);
 }
+  
 animateCity();
 $('create').onclick=()=>{const name=$('playerName').value.trim();if(!name){alert('Please enter a character name.');return}localStorage.setItem('vyndoraCharacter',JSON.stringify({name,...state}));show('home');alert('Character saved on this device. Online accounts and multiplayer are not connected in this prototype yet.')};
 </script>
