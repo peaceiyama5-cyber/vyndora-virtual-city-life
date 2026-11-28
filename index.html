@@ -358,8 +358,16 @@ resizeCity();
 function animateCity() {
   requestAnimationFrame(animateCity);
 
-  cityPlayer.rotation.y += joystickX * 0.06;
-cityPlayer.translateZ(joystickY * 0.08);
+  const moveSpeed = 0.06;
+  const turnSpeed = 0.035;
+
+  if (Math.abs(joystickX) > 0.15) {
+    cityPlayer.rotation.y -= joystickX * turnSpeed;
+  }
+
+  if (Math.abs(joystickY) > 0.15) {
+    cityPlayer.translateZ(-joystickY * moveSpeed);
+  }
 
   cityRenderer.render(cityScene, cityCamera);
 }
