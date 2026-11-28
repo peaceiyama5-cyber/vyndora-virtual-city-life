@@ -271,6 +271,79 @@ playerHead.position.y = 1.65;
 cityPlayer.add(playerHead);
 
 cityScene.add(cityPlayer);
+  
+  // VYNDORA LAGOS TRAFFIC
+const cityVehicles = [];
+
+function createVehicle(x, z, color, type, speed) {
+  const vehicle = new THREE.Group();
+
+  const isBus = type === 'bus';
+  const isKeke = type === 'keke';
+
+  const length = isBus ? 3.8 : isKeke ? 1.5 : 2.4;
+  const width = isKeke ? 1.1 : 1.5;
+  const height = isBus ? 1.5 : 0.8;
+
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(length, height, width),
+    new THREE.MeshStandardMaterial({ color })
+  );
+  body.position.y = height / 2 + 0.35;
+  vehicle.add(body);
+
+  const cabin = new THREE.Mesh(
+    new THREE.BoxGeometry(
+      length * 0.65,
+      height * 0.65,
+      width * 0.9
+    ),
+    new THREE.MeshStandardMaterial({
+      color: 0x9ed8ed,
+      metalness: 0.2,
+      roughness: 0.3
+    })
+  );
+
+  cabin.position.set(0, height + 0.35, 0);
+  vehicle.add(cabin);
+
+  const wheelMaterial = new THREE.MeshStandardMaterial({
+    color: 0x171717
+  });
+
+  for (const wx of [-length * 0.32, length * 0.32]) {
+    for (const wz of [-width * 0.52, width * 0.52]) {
+      const wheel = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.25, 0.25, 0.15, 12),
+        wheelMaterial
+      );
+      wheel.rotation.x = Math.PI / 2;
+      wheel.position.set(wx, 0.3, wz);
+      vehicle.add(wheel);
+    }
+  }
+
+  vehicle.position.set(x, 0, z);
+  cityScene.add(vehicle);
+
+  cityVehicles.push({
+    mesh: vehicle,
+    speed: speed
+  });
+}
+
+// Private cars
+createVehicle(-25, -2.2, 0xff3333, 'car', 0.10);
+createVehicle(-5, -2.2, 0xffffff, 'car', 0.13);
+createVehicle(18, 2.2, 0x2222ff, 'car', -0.11);
+
+// Public transportation
+createVehicle(-35, 2.2, 0xffcc00, 'bus', -0.09);
+createVehicle(10, -2.2, 0xffcc00, 'bus', 0.08);
+
+// Keke Napep
+createVehicle(30, 2.2, 0x00aa55, 'keke', -0.14);
   let cameraMode = 'third';
 
 document.getElementById('thirdPersonBtn').onclick = () => {
@@ -404,7 +477,19 @@ function animateCity() {
       cityPlayer.position.z - 10
     );
   }
+ // Move Lagos traffic
+cityVehicles.forEach((vehicle) => {
+  vehicle.mesh.position.x += vehicle.speed;
 
+  // Return vehicles to the road when they reach the edge
+  if (vehicle.mesh.position.x > 40) {
+    vehicle.mesh.position.x = -40;
+  }
+
+  if (vehicle.mesh.position.x < -40) {
+    vehicle.mesh.position.x = 40;
+  }
+});
   cityRenderer.render(cityScene, cityCamera);
 }
   
