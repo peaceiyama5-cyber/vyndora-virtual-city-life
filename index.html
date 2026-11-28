@@ -111,6 +111,10 @@ input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;ba
     <div id="joystickKnob"></div>
   </div>
     </div>
+    <div class="camera-controls">
+  <button id="thirdPersonBtn">Third Person</button>
+  <button id="firstPersonBtn">First Person</button>
+    </div>
     <div class="city-controls">
       <button id="enterCity">Enter City</button>
       <button id="moveForward">Forward ↑</button>
@@ -267,6 +271,15 @@ playerHead.position.y = 1.65;
 cityPlayer.add(playerHead);
 
 cityScene.add(cityPlayer);
+  let cameraMode = 'third';
+
+document.getElementById('thirdPersonBtn').onclick = () => {
+  cameraMode = 'third';
+};
+
+document.getElementById('firstPersonBtn').onclick = () => {
+  cameraMode = 'first';
+};
 
 // City controls
 $('enterCity').onclick = () => {
@@ -360,11 +373,37 @@ function animateCity() {
 
   const moveSpeed = 0.07;
 
-  // Move left and right
   cityPlayer.position.x += joystickX * moveSpeed;
-
-  // Move forward and backward
   cityPlayer.position.z -= joystickY * moveSpeed;
+
+  if (cameraMode === 'third') {
+    // Third-person camera
+    cityCamera.position.set(
+      cityPlayer.position.x,
+      cityPlayer.position.y + 5,
+      cityPlayer.position.z + 8
+    );
+
+    cityCamera.lookAt(
+      cityPlayer.position.x,
+      cityPlayer.position.y + 1,
+      cityPlayer.position.z
+    );
+
+  } else {
+    // First-person camera
+    cityCamera.position.set(
+      cityPlayer.position.x,
+      cityPlayer.position.y + 1.6,
+      cityPlayer.position.z
+    );
+
+    cityCamera.lookAt(
+      cityPlayer.position.x,
+      cityPlayer.position.y + 1.6,
+      cityPlayer.position.z - 10
+    );
+  }
 
   cityRenderer.render(cityScene, cityCamera);
 }
