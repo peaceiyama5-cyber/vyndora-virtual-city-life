@@ -358,11 +358,8 @@ resizeCity();
 function animateCity() {
   requestAnimationFrame(animateCity);
 
-  // Turn the character left and right
-  cityPlayer.rotation.y -= joystickX * 0.06;
-
-  // Move the character forward and backward
-  cityPlayer.translateZ(-joystickY * 0.08);
+  cityPlayer.rotation.y += joystickX * 0.06;
+cityPlayer.translateZ(joystickY * 0.08);
 
   cityRenderer.render(cityScene, cityCamera);
 }
