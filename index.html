@@ -186,7 +186,7 @@ load(savedGender);
 let drag=false,last=0;canvas.onpointerdown=e=>{drag=true;last=e.clientX;canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(drag){holder.rotation.y+=(e.clientX-last)*.09;last=e.clientX}};canvas.onpointerup=canvas.onpointercancel=()=>drag=false;
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}window.addEventListener('resize',resize);resize();
 (function loop(){requestAnimationFrame(loop);renderer.render(scene,camera)})();
-load('male');
+
   // VYNDORA 3D LAGOS CITY
 const cityCanvas = $('cityCanvas');
 const cityRenderer = new THREE.WebGLRenderer({
