@@ -286,6 +286,9 @@ cityCharacterLoader.load(
   './casual-man%20(1)%20(2).glb',
   (gltf) => {
     cityMaleModel = prepareCityModel(gltf);
+    console.log('Female animations:', gltf.animations);
+    $('modelStatus').textContent =
+  'Female model animations found: ' + gltf.animations.length;
   }
 );
 
@@ -296,6 +299,9 @@ cityCharacterLoader.load(
 
     activeCityModel = cityFemaleModel;
     cityPlayer.add(activeCityModel);
+    console.log('Male animations:', gltf.animations);
+    $('modelStatus').textContent =
+  'Male model animations found: ' + gltf.animations.length;
   }
 );
   
