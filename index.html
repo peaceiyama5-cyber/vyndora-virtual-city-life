@@ -263,8 +263,26 @@ let cityMaleModel = null;
 let cityFemaleModel = null;
 let activeCityModel = null;
 
-function prepareCityModel(gltf) {
+let cityMaleBoneNames = [];
+let cityFemaleBoneNames = [];
+
+function prepareCityModel(gltf, gender) {
   const character = gltf.scene;
+  const boneNames = [];
+
+  character.traverse((object) => {
+    if (object.isSkinnedMesh && object.skeleton) {
+      object.skeleton.bones.forEach((bone) => {
+        boneNames.push(bone.name);
+      });
+    }
+  });
+
+  if (gender === 'male') {
+    cityMaleBoneNames = boneNames;
+  } else {
+    cityFemaleBoneNames = boneNames;
+  }
 
   const box = new THREE.Box3().setFromObject(character);
   const size = box.getSize(new THREE.Vector3());
@@ -282,26 +300,29 @@ function prepareCityModel(gltf) {
   return character;
 }
 
+function showBoneResults() {
+  $('modelStatus').textContent =
+    'Male bones: ' + cityMaleBoneNames.join(', ') +
+    ' | Female bones: ' + cityFemaleBoneNames.join(', ');
+}
+
 cityCharacterLoader.load(
   './casual-man%20(1)%20(2).glb',
   (gltf) => {
-    cityMaleModel = prepareCityModel(gltf);
-    console.log('Female animations:', gltf.animations);
-    $('modelStatus').textContent =
-  'Female model animations found: ' + gltf.animations.length;
+    cityMaleModel = prepareCityModel(gltf, 'male');
+    showBoneResults();
   }
 );
 
 cityCharacterLoader.load(
   './casual-woman%20(2).glb',
   (gltf) => {
-    cityFemaleModel = prepareCityModel(gltf);
+    cityFemaleModel = prepareCityModel(gltf, 'female');
 
     activeCityModel = cityFemaleModel;
     cityPlayer.add(activeCityModel);
-    console.log('Male animations:', gltf.animations);
-    $('modelStatus').textContent =
-  'Male model animations found: ' + gltf.animations.length;
+
+    showBoneResults();
   }
 );
   
